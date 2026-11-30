@@ -380,8 +380,8 @@ fn write_prepared_bytes(
 
 pub fn rgba_to_xrgb8888_le(rgba: &[u8]) -> Vec<u8> {
     let mut xrgb = Vec::with_capacity(rgba.len());
-    for pixel in rgba.chunks_exact(4) {
-        xrgb.extend_from_slice(&[pixel[2], pixel[1], pixel[0], 0]);
+    for [red, green, blue, _] in rgba.as_chunks::<4>().0 {
+        xrgb.extend_from_slice(&[*blue, *green, *red, 0]);
     }
     xrgb
 }
@@ -680,6 +680,10 @@ mod tests {
         let path = root.join("test.xrgb");
         let xrgb = rgba_to_xrgb8888_le(&[0x11, 0x22, 0x33, 0xff]);
         assert_eq!(xrgb, [0x33, 0x22, 0x11, 0]);
+        assert_eq!(
+            rgba_to_xrgb8888_le(&[1, 2, 3, 4, 5, 6, 7, 8, 9]),
+            [3, 2, 1, 0, 7, 6, 5, 0]
+        );
         write_prepared_xrgb(&path, &xrgb, 1, 1).unwrap();
         let background = PreparedBackground {
             selectors: vec!["DP-1".into()],
