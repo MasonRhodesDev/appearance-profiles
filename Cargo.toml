@@ -2,6 +2,7 @@
 name = "appearance-profiles"
 version = "0.2.0"
 edition = "2024"
+rust-version = "1.88"
 license = "MIT"
 description = "Neutral layered appearance profile standard and resolver"
 repository = "https://github.com/MasonRhodesDev/appearance-profiles"
